@@ -1,0 +1,31 @@
+name,email,amount,amount,discount_pct,status
+Alex Nolan,user0@example.com,615,166,0%,inactive
+Sam Lee,user1@example.com,--,96,7%,active
+  Casey Nolan  ,user2@example.com,45,null,25%,inactive
+Jordan Blake,user3@example.com,"2,450",255,na,active
+Chris Lee,user4@example.com,"3,020",352,24%, active 
+Jordan Reed,user5@example.com,"2,450",213,17%,inactive
+Alex Kim,user6@example.com,"3,020",107,2%,inactive
+Taylor Blake,user7@example.com,NA,290,1%,active
+Priya Fox,user8@example.com,980,43,2%,inactive
+Drew Kim,user9@example.com,(500),,6%,active
+Taylor Lee,user10@example.com,980,103,18%,active
+Casey Reed,user11@example.com,"3,020",296,None,active
+Jordan Blake,user12@example.com,"1,200",70,13%,active
+Jordan Blake,user13@example.com,#N/A,324,12%,inactive
+Alex Nolan,user14@example.com,45,250,15%,active
+Morgan Reed,user15@example.com,"2,450",115,21%,inactive
+Jordan Nolan,user16@example.com,45,NA,2%,inactive
+Sam Reed,user17@example.com,"3,020",344,4%,inactive
+Morgan Blake,user18@example.com,"1,200",66,0%,inactive
+Jamie Blake,user19@example.com,null,72,NA,active
+Taylor Fox,user20@example.com,615,304,16%,inactive
+Jordan Kim,user21@example.com,"1,200",201,17%,active
+Casey Blake,user22@example.com,45,217,0%,inactive
+Taylor Reed,user23@example.com,45,--,7%,active
+Taylor Rivera,user24@example.com,(500),157,9%,inactive
+Jamie Rivera,user25@example.com,N/A,242,8%,inactive
+Chris Fox,user26@example.com,45,59,11%,inactive
+Priya Fox,user27@example.com,615,335,-,active
+Sam Nolan,user28@example.com,"1,200",222,10%,inactive
+Morgan Fox,user29@example.com,980,240,20%,active
