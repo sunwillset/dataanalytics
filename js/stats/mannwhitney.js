@@ -9,29 +9,7 @@
  * `scipy.stats.mannwhitneyu(..., method='asymptotic', use_continuity=True)`).
  */
 import { normalTwoTailedPValue } from './distributions.js';
-
-/**
- * Assigns 1-indexed ranks to a combined, sorted sample, averaging ranks
- * within tied blocks.
- * @param {{value: number}[]} sortedItems
- * @returns {{ranks: number[], tieSizes: number[]}}
- */
-function rankWithTies(sortedItems) {
-  const ranks = new Array(sortedItems.length);
-  const tieSizes = [];
-  let i = 0;
-  while (i < sortedItems.length) {
-    let j = i;
-    while (j + 1 < sortedItems.length && sortedItems[j + 1].value === sortedItems[i].value) {
-      j += 1;
-    }
-    const averageRank = (i + 1 + (j + 1)) / 2;
-    for (let k = i; k <= j; k++) ranks[k] = averageRank;
-    tieSizes.push(j - i + 1);
-    i = j + 1;
-  }
-  return { ranks, tieSizes };
-}
+import { rankSorted } from './rank.js';
 
 /**
  * Runs the Mann-Whitney U test comparing two independent groups.
@@ -52,7 +30,7 @@ export function mannWhitneyUTest(groupA, groupB) {
     ...groupB.map((value) => ({ value, group: 'B' })),
   ].sort((a, b) => a.value - b.value);
 
-  const { ranks, tieSizes } = rankWithTies(tagged);
+  const { ranks, tieSizes } = rankSorted(tagged.map((item) => item.value));
 
   let rankSumA = 0;
   tagged.forEach((item, i) => {

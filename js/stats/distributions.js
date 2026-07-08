@@ -157,3 +157,32 @@ export function standardNormalCdf(z) {
 export function normalTwoTailedPValue(z) {
   return 2 * (1 - standardNormalCdf(Math.abs(z)));
 }
+
+/**
+ * Inverse standard normal CDF (probit): the z such that Phi(z) = p.
+ * Bisects on `standardNormalCdf` rather than using
+ * simple-statistics's `probit` (which is only accurate to about 3
+ * decimal places, via a lower-precision inverse error function) - this
+ * keeps quantile precision consistent with the rest of this module,
+ * needed for a Fisher-z confidence interval on a correlation
+ * coefficient (checked against scipy's `norm.ppf` to 4+ decimal places).
+ * @param {number} p
+ * @returns {number}
+ */
+export function standardNormalQuantile(p) {
+  if (p <= 0) return -Infinity;
+  if (p >= 1) return Infinity;
+  if (p === 0.5) return 0;
+
+  let lower = -40;
+  let upper = 40;
+  for (let i = 0; i < 200; i++) {
+    const mid = (lower + upper) / 2;
+    if (standardNormalCdf(mid) < p) {
+      lower = mid;
+    } else {
+      upper = mid;
+    }
+  }
+  return (lower + upper) / 2;
+}

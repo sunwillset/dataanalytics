@@ -10,6 +10,7 @@ import {
   studentTQuantile,
   standardNormalCdf,
   normalTwoTailedPValue,
+  standardNormalQuantile,
 } from '../js/stats/distributions.js';
 
 function assertClose(actual, expected, precision = 4) {
@@ -64,4 +65,23 @@ describe('standard normal CDF and two-tailed p-value', () => {
       assertClose(normalTwoTailedPValue(z), expectedP);
     });
   }
+});
+
+describe('standard normal quantile (inverse CDF, for Fisher-z confidence intervals)', () => {
+  // reference: scipy.stats.norm.ppf(p)
+  const cases = [
+    [0.975, 1.959963984540054],
+    [0.95, 1.6448536269514722],
+    [0.995, 2.5758293035489004],
+    [0.8, 0.8416212335729143],
+  ];
+  for (const [p, expected] of cases) {
+    test(`p=${p}`, () => {
+      assertClose(standardNormalQuantile(p), expected);
+    });
+  }
+
+  test('is 0 at p=0.5', () => {
+    assert.equal(standardNormalQuantile(0.5), 0);
+  });
 });
