@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Plain-Language Data Analysis Tool</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Public+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <main class="wrap">
+    <p class="eyebrow">Step 1 of 4 · Upload your data</p>
+    <h1 class="display">Drop your spreadsheet here</h1>
+    <p class="lede">Upload a CSV and we'll figure out what's in each column - numbers, categories, and dates - before you answer a single question.</p>
+
+    <div id="dropzone" class="dropzone" role="button" tabindex="0" aria-label="Drop a CSV file here, or click to choose one">
+      <span class="display" style="font-size:1.125rem;">Drop your CSV here, or click to choose a file</span>
+      <input id="file-input" type="file" accept=".csv" />
+    </div>
+    <p class="privacy-line">Your data never leaves your browser.</p>
+
+    <div id="warnings" class="stack"></div>
+
+    <div id="missing-data-step" class="hidden"></div>
+    <div id="disambiguation-step" class="hidden"></div>
+
+    <section id="preview-section" class="hidden">
+      <h2 class="section">Here's what we found</h2>
+      <p class="label" id="profile-summary"></p>
+      <p class="fine">Each column's type is a guess. Click a badge to correct it if we got something wrong.</p>
+      <div id="preview-table"></div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <p>Plain-Language Data Analysis Tool &middot; processing happens entirely in your browser.</p>
+  </footer>
+
+  <script src="js/vendor/papaparse.min.js"></script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
