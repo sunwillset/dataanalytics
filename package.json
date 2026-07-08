@@ -6,10 +6,12 @@
   "type": "module",
   "scripts": {
     "test": "node --test tests/*.test.js",
-    "vendor:papaparse": "cp node_modules/papaparse/papaparse.min.js js/vendor/papaparse.min.js"
+    "vendor:papaparse": "cp node_modules/papaparse/papaparse.min.js js/vendor/papaparse.min.js",
+    "vendor:simple-statistics": "cp node_modules/simple-statistics/dist/simple-statistics.mjs js/vendor/simple-statistics.mjs"
   },
   "devDependencies": {
-    "papaparse": "^5.5.4"
+    "papaparse": "^5.5.4",
+    "simple-statistics": "^7.9.3"
   },
   "license": "ISC"
 }
